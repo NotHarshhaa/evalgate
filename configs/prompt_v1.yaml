@@ -1,0 +1,28 @@
+name: rag-support-bot
+version: v1
+description: Baseline RAG prompt using gpt-4o-mini
+target:
+  provider: openai
+  model: gpt-4o-mini
+  system_prompt: "You are a concise support assistant. Answer using only the provided context."
+  user_prompt_template: "Context:\n{context}\n\nQuestion: {input}"
+  temperature: 0.0
+  max_tokens: 512
+judge:
+  provider: openai
+  model: gpt-4o-mini
+  temperature: 0.0
+evaluators:
+  - type: faithfulness
+    threshold: 0.75
+    weight: 1.0
+  - type: answer_relevance
+    threshold: 0.75
+    weight: 1.0
+  - type: latency
+    threshold: 1.0
+    params:
+      max_ms: 2500
+concurrency: 5
+max_retries: 3
+timeout_s: 30.0

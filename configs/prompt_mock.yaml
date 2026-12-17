@@ -1,0 +1,28 @@
+name: rag-support-mock
+version: v1
+description: Offline mock configuration for local testing and CI verification without API keys
+target:
+  provider: mock
+  model: mock-model
+  system_prompt: "Answer using only the provided context."
+  user_prompt_template: "Context:\n{context}\n\nQuestion: {input}"
+  temperature: 0.0
+  max_tokens: 256
+judge:
+  provider: mock
+  model: mock-model
+  temperature: 0.0
+evaluators:
+  - type: faithfulness
+    threshold: 0.7
+    weight: 1.0
+  - type: answer_relevance
+    threshold: 0.7
+    weight: 1.0
+  - type: latency
+    threshold: 1.0
+    params:
+      max_ms: 2500
+concurrency: 5
+max_retries: 1
+timeout_s: 10.0

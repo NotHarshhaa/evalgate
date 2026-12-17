@@ -1,0 +1,29 @@
+name: LLM Quality Gate
+
+on:
+  pull_request:
+    paths:
+      - "configs/**"
+      - "datasets/**"
+      - "evalgate/**"
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run unit tests
+        run: pytest
+      - name: Run EvalGate Suite (Offline Mock Gate)
+        run: |
+          python -m evalgate run \
+            --dataset datasets/rag_golden_v1.json \
+            --config configs/prompt_mock.yaml \
+            --min-pass-rate 0.85 \
+            --max-avg-latency-ms 2500 \
+            --no-save-db

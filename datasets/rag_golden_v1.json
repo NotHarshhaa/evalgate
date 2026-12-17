@@ -1,0 +1,29 @@
+[
+  {
+    "id": "rag-001",
+    "input": "What is the maximum retry window for failed webhook deliveries?",
+    "context": [
+      "Failed webhook deliveries are retried with exponential backoff for up to 72 hours."
+    ],
+    "expected_output": "Failed webhook deliveries are retried for up to 72 hours using exponential backoff.",
+    "tags": ["webhooks", "sla"]
+  },
+  {
+    "id": "rag-002",
+    "input": "How many requests per minute are allowed on the Pro API tier?",
+    "context": [
+      "The Pro API tier allows 1,200 requests per minute per workspace token."
+    ],
+    "expected_output": "The Pro API tier allows 1,200 requests per minute per workspace token.",
+    "tags": ["rate-limits", "billing"]
+  },
+  {
+    "id": "rag-003",
+    "input": "Where are audit logs retained and for how long?",
+    "context": [
+      "Enterprise audit logs are encrypted at rest in S3 and retained for 365 days."
+    ],
+    "expected_output": "Enterprise audit logs are encrypted at rest in S3 and retained for 365 days.",
+    "tags": ["security", "compliance"]
+  }
+]
